@@ -1,9 +1,12 @@
 package rev
 
-// PairSwap swaps the first two elements in place and returns s.
+// PairSwap returns a new slice whose first two elements are swapped.
+// The caller's slice is not modified.
 func PairSwap(s []int) []int {
-	if len(s) >= 2 {
-		s[0], s[1] = s[1], s[0]
+	out := make([]int, len(s))
+	copy(out, s)
+	if len(out) >= 2 {
+		out[0], out[1] = out[1], out[0]
 	}
-	return s
+	return out
 }
